@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tabla de Usuarios — VueJS (M6AE1)</title>
+	<link rel="icon" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/person-fill.svg" type="image/svg+xml">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="app" class="container py-4" role="main">
+	<header class="mb-4">
+		<h1 class="h3" aria-label="Título principal">Tabla de Usuarios — VueJS (M6AE1)</h1>
+		<p class="text-muted">Proyecto de ejemplo: mostrar datos desde <code>data()</code> de Vue y renderizarlos en una tabla con Bootstrap.</p>
+	</header>
+
+	<!-- Formulario para agregar usuario (mejora opcional) -->
+	<section class="card mb-4" aria-label="Formulario para agregar usuario">
+		<div class="card-body">
+			<div v-if="alert.message" :class="['alert', `alert-${alert.type}`]" role="alert">{{ alert.message }}</div>
+			<form @submit.prevent="addUser" class="row g-2 align-items-end" aria-label="Agregar usuario">
+				<div class="col-md-3">
+					<label class="form-label" for="nombre">Nombre</label>
+					<input v-model="newUser.nombre" id="nombre" type="text" class="form-control" required aria-required="true" aria-label="Nombre">
+				</div>
+				<div class="col-md-3">
+					<label class="form-label" for="apellido">Apellido</label>
+					<input v-model="newUser.apellido" id="apellido" type="text" class="form-control" required aria-required="true" aria-label="Apellido">
+				</div>
+				<div class="col-md-3">
+					<label class="form-label" for="fechaNacimiento">Fecha de Nacimiento</label>
+					<input v-model="newUser.fechaNacimiento" id="fechaNacimiento" type="date" class="form-control" required aria-required="true" aria-label="Fecha de Nacimiento">
+				</div>
+				<div class="col-md-3 d-grid">
+					<button type="submit" class="btn btn-primary" aria-label="Agregar usuario">{{ editIndex !== null ? 'Guardar cambios' : 'Agregar usuario' }}</button>
+				</div>
+			</form>
+		</div>
+	</section>
+
+	<!-- Tabla de usuarios -->
+	<section aria-label="Tabla de usuarios">
+		<div class="table-responsive">
+			<table class="table table-striped table-hover align-middle" aria-label="Usuarios">
+				<thead class="table-dark">
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Nombre</th>
+						<th scope="col">Apellido</th>
+						<th scope="col">Fecha de nacimiento</th>
+						<th scope="col">Edad</th>
+						<th scope="col">Acciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr v-for="(user, index) in users" :key="index">
+						<td>{{ index + 1 }}</td>
+						<td>{{ user.nombre }}</td>
+						<td>{{ user.apellido }}</td>
+						<td>{{ formatDate(user.fechaNacimiento) }}</td>
+						<td>{{ calculateAge(user.fechaNacimiento) }}</td>
+						<td>
+							<button @click="editUser(index)" class="btn btn-sm btn-outline-info me-1" aria-label="Editar usuario">Editar</button>
+							<button @click="removeUser(index)" class="btn btn-sm btn-outline-danger" aria-label="Eliminar usuario">Eliminar</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<footer class="mt-4 text-muted small" role="contentinfo"><br>Autor: Constanza Gomez</footer>
+</div>
+
+<!-- Vue 3 (global build) -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="assets/js/script.js"></script>
+<!-- Bootstrap 5 JS (opcional) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

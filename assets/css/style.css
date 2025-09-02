@@ -1,0 +1,125 @@
+/* Mejoras para la tabla de usuarios */
+table {
+	background: rgba(34,36,38,0.85);
+	color: #e0e0e0;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 2px 12px #0072ff22;
+}
+th, td {
+	border-color: #00e6fe33 !important;
+}
+thead {
+	background: linear-gradient(90deg, #0072ff 0%, #00e6fe 100%);
+	color: #fff;
+}
+tr {
+	transition: background 0.2s;
+}
+tr:hover {
+	background: #232526;
+}
+
+/* Mensajes de éxito y error */
+.alert-success {
+	background: linear-gradient(90deg, #00e6fe 0%, #00ffb0 100%);
+	color: #232526;
+	border-radius: 8px;
+	border: none;
+	font-weight: 600;
+	margin-bottom: 1rem;
+}
+.alert-danger {
+	background: linear-gradient(90deg, #ff4e50 0%, #f9d423 100%);
+	color: #232526;
+	border-radius: 8px;
+	border: none;
+	font-weight: 600;
+	margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+	.card {
+		padding: 1rem;
+		margin: 1rem auto;
+		max-width: 98vw;
+	}
+	table {
+		font-size: 0.9rem;
+	}
+	header h1 {
+		font-size: 1.5rem;
+	}
+}
+body {
+	background: linear-gradient(135deg, #232526 0%, #414345 100%);
+	font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+	color: #e0e0e0;
+	margin: 0;
+	min-height: 100vh;
+}
+
+header h1 {
+	margin-bottom: 0.25rem;
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: #00e6fe;
+	text-shadow: 0 2px 8px #222;
+	letter-spacing: 2px;
+}
+
+.card {
+	background: rgba(34, 36, 38, 0.95);
+	box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+	border-radius: 16px;
+	padding: 2rem;
+	margin: 2rem auto;
+	max-width: 500px;
+	border: 1px solid #00e6fe33;
+	transition: box-shadow 0.3s;
+}
+.card:hover {
+	box-shadow: 0 12px 32px rgba(0, 230, 254, 0.15);
+	border-color: #00e6fe;
+}
+
+button, .btn {
+	background: linear-gradient(90deg, #00e6fe 0%, #0072ff 100%);
+	color: #fff;
+	border: none;
+	border-radius: 8px;
+	padding: 0.75rem 1.5rem;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 0 2px 8px #0072ff44;
+	transition: background 0.2s, box-shadow 0.2s;
+}
+button:hover, .btn:hover {
+	background: linear-gradient(90deg, #0072ff 0%, #00e6fe 100%);
+	box-shadow: 0 4px 16px #00e6fe44;
+}
+
+input, select, textarea {
+	background: #232526;
+	color: #e0e0e0;
+	border: 1px solid #00e6fe33;
+	border-radius: 6px;
+	padding: 0.5rem;
+	margin-bottom: 1rem;
+	font-size: 1rem;
+	outline: none;
+	transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+	border-color: #00e6fe;
+}
+
+a {
+	color: #00e6fe;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+a:hover {
+	color: #0072ff;
+}
