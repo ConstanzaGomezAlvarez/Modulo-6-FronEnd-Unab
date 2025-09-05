@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personajes — Vue 3</title>
+    <meta name="description" content="Listado de personajes ficticios con Vue 3: templates, directivas y rendering." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>👾</text></svg>">
+  </head>
+  <body>
+    <div id="app" class="container">
+      <header class="header">
+        <h1>Personajes ficticios</h1>
+        <p class="subtitle">Ejemplo de templates y directivas en <strong>Vue 3</strong>.</p>
+      </header>
+
+      <section class="toolbar" aria-label="Herramientas de filtrado y orden">
+        <label class="field">
+          <span>Buscar:</span>
+          <input
+            type="search"
+            placeholder="Escribe un nombre o texto…"
+            v-model.trim="busqueda"
+            aria-label="Buscar personajes"
+          />
+        </label>
+
+        <label class="field">
+          <span>Ordenar por:</span>
+          <select v-model="criterioOrden" aria-label="Criterio de orden">
+            <option value="nombre">Nombre</option>
+            <option value="id">ID</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Dirección:</span>
+          <select v-model="direccionOrden" aria-label="Dirección de orden">
+            <option value="asc">Ascendente</option>
+            <option value="desc">Descendente</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="status" role="status" aria-live="polite">
+        <span v-if="personajesFiltradosOrdenados.length > 0">
+          Mostrando {{ personajesFiltradosOrdenados.length }} de {{ personajes.length }} personajes
+        </span>
+        <span v-else>No hay resultados para “{{ busqueda }}”.</span>
+      </section>
+
+      <main>
+        <ul class="cards" v-if="personajesFiltradosOrdenados.length > 0">
+          <li v-for="p in personajesFiltradosOrdenados" :key="p.id" class="card">
+            <article>
+              <header class="card__header">
+                <h2 class="card__title">{{ p.nombre }}</h2>
+                <small class="badge">ID {{ p.id }}</small>
+              </header>
+              <p class="card__text">{{ p.descripcion }}</p>
+            </article>
+          </li>
+        </ul>
+        <div v-else class="empty">
+          <p>Prueba cambiando los filtros o limpia la búsqueda.</p>
+          <button @click="limpiarBusqueda">Limpiar búsqueda</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <small>Hecho con <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>. © 2025</small>
+      </footer>
+    </div>
+
+    <!-- Vue 3 via CDN (modo producción) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="assets/js/script.js" defer></script>
+  </body>
+</html>
