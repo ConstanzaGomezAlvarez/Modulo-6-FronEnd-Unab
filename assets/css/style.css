@@ -1,0 +1,40 @@
+/* Estilos básicos para la actividad M6AE4 - Manejo de Eventos en VUE */
+body {
+  background: #f8f9fa;
+}
+.navbar-brand {
+  font-weight: 700;
+}
+.card-title {
+  font-size: 1.1rem;
+}
+
+/* Mejoras visuales */
+.card {
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-info, .btn-success, .btn-primary, .btn-outline-secondary {
+  transition: background 0.2s, color 0.2s;
+}
+.btn-info:hover, .btn-success:hover, .btn-primary:hover, .btn-outline-secondary:hover {
+  filter: brightness(1.1);
+  opacity: 0.92;
+}
+
+/* Accesibilidad: mayor contraste en alertas */
+.alert-warning, .alert-info, .alert-danger {
+  font-weight: 500;
+}
+
+/* Responsividad personalizada */
+@media (max-width: 600px) {
+  .card-title {
+    font-size: 1rem;
+  }
+  .navbar-brand {
+    font-size: 1.1rem;
+  }
+}

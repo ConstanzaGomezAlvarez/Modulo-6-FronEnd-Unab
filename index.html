@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>M6AE4 - Manejo de Eventos en VUE</title>
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta name="description" content="Buscador de Pokemones en Vue. Ejercicio de manejo de eventos." />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/PokeAPI/media/master/logo/pokeapi_256.png" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="#">Pokémon Finder</a>
+  </div>
+</nav>
+<div id="app" class="container">
+  <div class="row mb-3">
+    <div class="col-md-8">
+  <form @submit.prevent="onSubmit" novalidate aria-label="Formulario de búsqueda de Pokémon">
+        <div class="input-group">
+          <input type="text" v-model="searchTerm" @input="onInput" class="form-control" placeholder="Buscar pokémon por nombre..." aria-label="Buscar pokémon" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
+        <div v-if="errors.search" class="form-text text-danger" role="alert">{{errors.search}}</div>
+        <div v-if="errors.data" class="form-text text-danger" role="alert">{{errors.data}}</div>
+      </form>
+    </div>
+    <div class="col-md-4 text-end">
+      <button class="btn btn-outline-secondary" @click="reset">Mostrar todos</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <template v-if="filteredPokemons.length">
+      <div class="col-md-4 mb-3" v-for="poke in filteredPokemons" :key="poke.id">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-capitalize">{{poke.nombre}}</h5>
+            <p class="card-text">ID: {{poke.id}}</p>
+            <div class="mt-auto">
+              <button class="btn btn-sm btn-info me-2" @click="viewPokemon(poke)">Ver</button>
+              <button class="btn btn-sm btn-success" @click="selectPokemon(poke)">Seleccionar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <div v-else class="col-12">
+  <div class="alert alert-warning" role="alert">El pokemon que desea buscar no existe.</div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="pokemonModal" tabindex="-1" aria-labelledby="pokemonModalLabel" aria-hidden="true" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="pokemonModalLabel">Detalle Pokémon</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar" tabindex="0"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Nombre:</strong> <span class="text-capitalize">{{selected.nombre}}</span></p>
+          <p><strong>ID:</strong> {{selected.id}}</p>
+          <div v-if="selected.mensaje" class="alert alert-info mt-2" role="alert">{{selected.mensaje}}</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Vue 3 (CDN) -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<!-- Bootstrap JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
